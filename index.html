@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awadh Swasthya Clinic &amp; Medical Store — UP FSDA &amp; CEA Public Transparency Portal</title>
+  <meta
+    name="description"
+    content="Public login-free compliance portal for clinic and attached medical store in Uttar Pradesh: Drug Licences (Form 20/21), CMO Registration, UPPC Registered Pharmacists, Weekly Medicine Stock with PTR/PTC/MRP, Doctors &amp; OPD Fees, Cold Chain Log, and Billing Counter QR Standee."
+  />
+  <meta name="theme-color" content="#0f5c52" />
+
+  <!-- Clean typography with full Devanagari support; falls back gracefully offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Statutory Notice Ribbon -->
+  <div class="statutory-ribbon no-print" role="region" aria-label="Regulatory Compliance Status">
+    <div class="container statutory-ribbon__inner">
+      <div class="statutory-ribbon__left">
+        <span class="ribbon-pill">
+          <span class="dot" style="color:#5eead4"></span>
+          <span data-i18n="ribbonOpenAccess">Open Public Portal · No Login Required</span>
+        </span>
+        <span data-i18n="ribbonRef">UP FSDA Circular FSDA/OC/2026-27/3208 &amp; UP Clinical Establishments Rules</span>
+        <span class="ribbon-pill ribbon-pill--sample" id="sampleBadge" data-i18n="ribbonSampleBadge">SAMPLE TEMPLATE</span>
+      </div>
+      <div class="statutory-ribbon__right">
+        <span id="liveClockIST">IST —</span>
+        <span id="ribbonStockStatus">Stock: —</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample Data Banner (Hidden once owner marks data as verified/live) -->
+  <div class="sample-banner no-print" id="sampleBanner">
+    <div class="container sample-banner__inner">
+      <div class="sample-banner__msg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+          <path d="M12 9v4M12 17h.01"/>
+        </svg>
+        <span data-i18n="sampleBannerText">Showing sample clinic &amp; pharmacy data for demonstration. Replace with your actual details before publishing.</span>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm" data-open-drawer="clinic" data-i18n="sampleBannerBtn">
+        Customize Details
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header no-print">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__name" id="headerBrandName">Awadh Swasthya Clinic &amp; Medical Store</div>
+          <div class="brand__sub" id="headerBrandSub">Lucknow, UP · Form 20/21 &amp; CMO Reg.</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#stock" data-i18n="navStock">Stock &amp; PTR/PTC</a>
+        <a href="#doctors" data-i18n="navDoctors">Doctors &amp; Fees</a>
+        <a href="#licences" data-i18n="navLicences">Licences &amp; Staff</a>
+        <a href="#safety" data-i18n="navSafety">Cold Chain &amp; Safety</a>
+        <a href="#qr-standee" data-i18n="navQR">Counter QR</a>
+        <a href="#grievance" data-i18n="navContact">Grievance</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" id="langEn" class="is-active" aria-pressed="true">EN</button>
+          <button type="button" id="langHi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" data-open-drawer="clinic" aria-label="Edit or update clinic data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span class="btn--admin-label" data-i18n="btnCustomize">Edit / Update</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#stock" data-i18n="navStock">Stock &amp; PTR/PTC</a>
+      <a href="#doctors" data-i18n="navDoctors">Doctors &amp; Fees</a>
+      <a href="#licences" data-i18n="navLicences">Licences &amp; Staff</a>
+      <a href="#safety" data-i18n="navSafety">Cold Chain &amp; Safety</a>
+      <a href="#qr-standee" data-i18n="navQR">Counter QR</a>
+      <a href="#grievance" data-i18n="navContact">Grievance</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section + Live Statutory Verification Panel -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero-main">
+            <div>
+              <div class="hero__eyebrow">
+                <span class="badge badge--primary" data-i18n="heroEyebrowLaw">Hospital / Clinic-Attached Pharmacy + OPD</span>
+                <span class="badge badge--ok">
+                  <span class="dot dot--pulse"></span>
+                  <span data-i18n="lblOpen24x7">Pharmacy 24×7 Open</span>
+                </span>
+                <span class="badge badge--navy" data-i18n="heroEyebrowOpen">Zero-Login Public Disclosure</span>
+              </div>
+              <h1 class="hero__title" id="heroClinicName">Awadh Swasthya Clinic &amp; Medical Store</h1>
+              <p class="hero__subtitle" id="heroClinicTagline">Multi-Speciality OPD Clinic &amp; 24×7 Attached Retail Pharmacy</p>
+
+              <div class="hero__meta-row" id="heroMetaRow"></div>
+            </div>
+
+            <div class="hero__actions">
+              <a href="#stock" class="btn btn--primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span data-i18n="heroCtaStock">Check Medicine Stock &amp; PTR/PTC</span>
+              </a>
+              <a href="#doctors" class="btn btn--secondary" data-i18n="heroCtaFees">View OPD Fees &amp; Doctors</a>
+              <a href="#qr-standee" class="btn btn--soft">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h7M20 17v3"/>
+                </svg>
+                <span data-i18n="heroCtaQR">Print Billing Counter QR</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-verify" aria-label="Live Statutory Verification">
+            <div>
+              <div class="hero-verify__head">
+                <div>
+                  <h2 class="hero-verify__title" data-i18n="verifyTitle">Live Statutory Verification</h2>
+                  <div class="small" style="color:#d2ece6" data-i18n="verifySubtitle">For Patients &amp; Visiting Drug Inspectors</div>
+                </div>
+                <span class="badge" style="background:rgba(94,234,212,0.18);color:#99f6e4;border-color:rgba(94,234,212,0.35)">
+                  <span class="dot dot--pulse"></span>
+                  <span data-i18n="lblStatusActive">Active</span>
+                </span>
+              </div>
+              <div class="verify-rows mt-12" id="heroVerifyRows"></div>
+            </div>
+            <div class="verify-footer">
+              <span data-i18n="lblNoLoginNote">Accessible directly without login, OTP, or app install.</span>
+              <span class="mono" style="color:#fff" id="verifyGstTag">GSTIN: —</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="kpi-strip" id="kpiStrip"></div>
+      </div>
+    </section>
+
+    <!-- Compliance Checklist Overview -->
+    <section class="section section--alt" id="compliance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="compKicker">UP Regulatory Compliance Checklist</div>
+            <h2 class="section-head__title" data-i18n="compTitle">Every New UP Mandate — Covered &amp; Verifiable</h2>
+            <p class="section-head__desc" data-i18n="compDesc">
+              Click any card below to inspect live public records required under UP FSDA Circular FSDA/OC/2026-27/3208 and UP Clinical Establishments Rules.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <span class="badge badge--ok">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="compBadgeCount">9 / 9 Public Disclosures Active</span>
+            </span>
+          </div>
+        </div>
+        <div class="compliance-grid" id="complianceGrid"></div>
+      </div>
+    </section>
+
+    <!-- Medicine Stock & PTR/PTC Transparency Section -->
+    <section class="section" id="stock">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="stockKicker">UP FSDA Circular FSDA/OC/2026-27/3208</div>
+            <h2 class="section-head__title" data-i18n="stockTitle">Weekly Medicine Stock &amp; PTR / PTC Price Disclosure</h2>
+            <p class="section-head__desc" data-i18n="stockDesc">
+              Complete transparent listing of available medicines with Manufacturer, Brand Name, Generic Salt, Batch/Expiry, PTR, PTC, and MRP. Updated at least once every 7 days.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="exportCsvBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              <span data-i18n="btnExportCsv">Export CSV (Inspection)</span>
+            </button>
+            <button type="button" class="btn btn--primary btn--sm" data-open-drawer="stock">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+              <span data-i18n="btnUploadStock">Update Stock / CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live 7-Day Freshness Bar -->
+        <div class="freshness-bar" id="freshnessBar"></div>
+
+        <div class="card">
+          <div class="stock-toolbar">
+            <div class="input-wrap">
+              <span class="input-wrap__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input
+                type="search"
+                id="stockSearch"
+                class="control control--icon"
+                placeholder="Search brand name, generic salt, manufacturer, batch…"
+                aria-label="Search medicines"
+              />
+            </div>
+            <select id="filterCategory" class="control" aria-label="Filter by category"></select>
+            <select id="filterSchedule" class="control" aria-label="Filter by drug schedule"></select>
+            <select id="filterStatus" class="control" aria-label="Filter by stock status"></select>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterGeneric" />
+              <span data-i18n="filterGenericOnly">Generic / Jan Aushadhi Alt.</span>
+            </label>
+          </div>
+
+          <div class="toolbar-meta">
+            <div class="ptr-explainer">
+              <span class="badge badge--neutral" data-i18n="ptrKey">PTR = Price to Retailer (Procurement Cost)</span>
+              <span class="badge badge--primary" data-i18n="ptcKey">PTC = Price to Consumer (Patient Price)</span>
+              <span class="badge badge--neutral" data-i18n="mrpKey">MRP = Max Retail Price</span>
+            </div>
+            <div class="flex-row">
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleMargin" checked />
+                <span data-i18n="showMarginToggle">Show Margin % (PTC − PTR)</span>
+              </label>
+              <span id="stockResultCount" class="mono">0 items</span>
+            </div>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="table-scroll table-scroll--meds">
+            <table class="data-table" id="medTable">
+              <thead>
+                <tr>
+                  <th class="is-sortable" data-sort="brand" data-i18n="thBrand">Brand &amp; Generic Salt</th>
+                  <th data-i18n="thMfg">Manufacturer / Pack</th>
+                  <th data-i18n="thBatch">Batch &amp; Expiry</th>
+                  <th data-i18n="thSchedule">Schedule / Storage</th>
+                  <th class="num is-sortable" data-sort="ptr" data-i18n="thPTR">PTR (₹)</th>
+                  <th class="num is-sortable" data-sort="ptc" data-i18n="thPTC">PTC (₹)</th>
+                  <th class="num is-sortable" data-sort="mrp" data-i18n="thMRP">MRP (₹)</th>
+                  <th class="num is-sortable col-margin" data-sort="margin" data-i18n="thMargin">Margin</th>
+                  <th data-i18n="thStatus">Stock</th>
+                </tr>
+              </thead>
+              <tbody id="medTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="med-cards" id="medCardsBody"></div>
+          <div class="empty-state" id="stockEmpty" hidden data-i18n="emptyStock">No medicines match your current search or filters.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors & Mandatory OPD Fee Rate List -->
+    <section class="section section--alt" id="doctors">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="docKicker">UP Clinical Establishments Act &amp; UPMC</div>
+            <h2 class="section-head__title" data-i18n="docTitle">Doctors, Qualifications &amp; Mandatory OPD Fee Schedule</h2>
+            <p class="section-head__desc" data-i18n="docDesc">
+              Conspicuous public display of registered practitioners (UPMC Registration Numbers), OPD timings, consultation charges, minor procedures, and basic diagnostic rates as mandated under Section 28.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="openWalkinBtn" data-i18n="btnBookInfo">Walk-in / Call Info</button>
+          </div>
+        </div>
+
+        <div class="doctors-grid" id="doctorsGrid"></div>
+
+        <!-- Mandatory Rate List Card -->
+        <div class="card">
+          <div class="rate-tabs" role="tablist" aria-label="Service Rate List Categories">
+            <button type="button" class="rate-tab is-active" data-fee-cat="all" role="tab" aria-selected="true" data-i18n="tabAllFees">All Services</button>
+            <button type="button" class="rate-tab" data-fee-cat="opd" role="tab" aria-selected="false" data-i18n="tabOpd">OPD Consultation</button>
+            <button type="button" class="rate-tab" data-fee-cat="procedures" role="tab" aria-selected="false" data-i18n="tabProcedures">Minor Procedures</button>
+            <button type="button" class="rate-tab" data-fee-cat="diagnostics" role="tab" aria-selected="false" data-i18n="tabDiagnostics">Basic Diagnostics</button>
+          </div>
+          <div class="table-scroll">
+            <table class="fee-table" style="min-width:620px">
+              <thead>
+                <tr>
+                  <th data-i18n="thService">Service / Investigation</th>
+                  <th data-i18n="thCategory">Category</th>
+                  <th data-i18n="thNotes">Inclusions / Remarks</th>
+                  <th class="num" data-i18n="thRate">Rate (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="feeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Licences, Proprietor & UPPC Registered Pharmacist Roster -->
+    <section class="section" id="licences">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="licKicker">Mandatory Public Credentials</div>
+            <h2 class="section-head__title" data-i18n="licTitle">Licences, Proprietor &amp; UPPC Registered Pharmacist Roster</h2>
+            <p class="section-head__desc" data-i18n="licDesc">
+              Open verification of valid UP FSDA Drug Licences (Form 20 / 21), CMO Clinical Establishment Registration, UPPCB Bio-Medical Waste Authorization, Proprietor details, and UPPC Registered Pharmacists on duty.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <button type="button" class="btn btn--soft btn--sm" data-open-drawer="staff" data-i18n="btnEditStaff">Upload Photos &amp; Edit Staff</button>
+          </div>
+        </div>
+
+        <div class="licences-grid" id="licencesGrid"></div>
+
+        <div class="staff-split">
+          <div id="proprietorCardWrap"></div>
+          <div>
+            <h3 class="small" style="margin:0 0 10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);font-weight:800" data-i18n="lblPharmacistRoster">
+              UPPC Registered Pharmacists (Shift Roster)
+            </h3>
+            <div class="pharmacists-grid" id="pharmacistsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cold Chain, Schedule H/H1 & Biomedical Waste Safety -->
+    <section class="section section--alt" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="safetyKicker">Quality, Storage &amp; Statutory Notices</div>
+            <h2 class="section-head__title" data-i18n="safetyTitle">Cold Chain Log, Schedule H/H1 Policy &amp; Biomedical Waste</h2>
+            <p class="section-head__desc" data-i18n="safetyDesc">
+              Active compliance monitoring beyond the website mandate: refrigerator logs for insulin/vaccines (2°C–8°C), Schedule H/H1/X dispensing controls, itemized GST billing, and UPPCB color-coded biomedical waste segregation.
+            </p>
+          </div>
+        </div>
+
+        <div class="safety-grid">
+          <div class="card">
+            <div class="card__body">
+              <div class="flex-row" style="justify-content:space-between">
+                <div>
+                  <h3 style="margin:0;font-size:16px;font-weight:800" data-i18n="coldTitle">7-Day Vaccine / Insulin Fridge Log (2°C – 8°C)</h3>
+                  <div class="small muted" data-i18n="coldSafeRange">Safe Zone: 2°C – 8°C</div>
+                </div>
+                <button type="button" class="btn btn--soft btn--sm" data-open-drawer="cold" data-i18n="coldAddBtn">+ Log Temp</button>
+              </div>
+              <div class="temp-summary-row" id="tempSummaryRow"></div>
+              <div class="temp-chart-wrap" id="tempChartWrap"></div>
+              <div class="table-scroll mt-12">
+                <table class="fee-table" style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thDay">Day</th>
+                      <th class="num">AM (°C)</th>
+                      <th class="num">PM (°C)</th>
+                      <th data-i18n="thLoggedBy">Logged By</th>
+                      <th data-i18n="thTempStatus">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coldTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice-list">
+            <div class="notice-box notice-box--danger">
+              <h4>Schedule H, H1 &amp; Psychotropic Drugs Notice</h4>
+              <p>
+                Prescription-only antibiotics, habit-forming, and Schedule H1/X medicines are strictly dispensed <strong>only against a valid prescription</strong> from a registered medical practitioner. All Schedule H1 sales are recorded in a dedicated register with prescriber, patient, batch, and quantity details.
+              </p>
+            </div>
+            <div class="notice-box notice-box--navy">
+              <h4>Itemized Computerized GST Billing</h4>
+              <p>
+                Every sale is accompanied by a printed/digital GST invoice listing Drug Licence No., Batch No., Expiry Date, HSN Code, PTR/PTC compliance transparency, CGST/SGST breakdown, and customer name (where required by law).
+              </p>
+            </div>
+            <div class="notice-box notice-box--warn">
+              <h4>UPPCB Bio-Medical Waste Segregation (4-Bin Protocol)</h4>
+              <p>Segregated at source under valid CBWTF pickup agreement and UPPCB Authorization.</p>
+              <div class="bmw-bins">
+                <div class="bmw-bin" style="background:#fefce8;border-color:#fde047">
+                  <span class="bmw-bin__dot" style="background:#eab308"></span><strong>Yellow</strong>
+                  <div class="muted">Soiled swabs, dressings</div>
+                </div>
+                <div class="bmw-bin" style="background:#fef2f2;border-color:#fca5a5">
+                  <span class="bmw-bin__dot" style="background:#dc2626"></span><strong>Red</strong>
+                  <div class="muted">Tubing, IV sets, syringes</div>
+                </div>
+                <div class="bmw-bin" style="background:#f8fafc;border-color:#cbd5e1">
+                  <span class="bmw-bin__dot" style="background:#64748b"></span><strong>White</strong>
+                  <div class="muted">Needles, blades, sharps</div>
+                </div>
+                <div class="bmw-bin" style="background:#eff6ff;border-color:#93c5fd">
+                  <span class="bmw-bin__dot" style="background:#2563eb"></span><strong>Blue</strong>
+                  <div class="muted">Glass vials, ampoules</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Billing Counter Scannable QR Code & Standee Generator -->
+    <section class="section" id="qr-standee">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="qrKicker">Billing Counter Display Mandate</div>
+            <h2 class="section-head__title" data-i18n="qrTitle">Scannable QR Code &amp; Printable Counter Standee</h2>
+            <p class="section-head__desc" data-i18n="qrDesc">
+              Per UP FSDA Circular FSDA/OC/2026-27/3208, display this QR code and website URL prominently at the billing / cash counter so patients and visiting Drug Inspectors can scan and verify details immediately.
+            </p>
+          </div>
+        </div>
+
+        <div class="qr-section-grid">
+          <div class="card">
+            <div class="card__body">
+              <div class="field">
+                <label for="qrUrlInput" data-i18n="qrUrlLabel">Public Website URL encoded in QR Code</label>
+                <input type="url" id="qrUrlInput" class="control mono" placeholder="https://your-clinic-store.netlify.app" />
+                <span class="small muted" data-i18n="qrUrlHint">Enter your final live domain before printing the counter standee.</span>
+              </div>
+
+              <div class="flex-row mt-16">
+                <button type="button" class="btn btn--primary" id="printStandeeBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span data-i18n="btnPrintStandee">Print A4 Counter Standee</span>
+                </button>
+                <button type="button" class="btn btn--secondary" id="downloadQrBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                  <span data-i18n="btnDownloadQr">Download QR (PNG)</span>
+                </button>
+                <button type="button" class="btn btn--soft" id="copyQrUrlBtn" data-i18n="btnCopyUrl">Copy URL</button>
+              </div>
+
+              <hr class="divider" />
+              <h4 style="margin:0 0 8px;font-size:14px">Counter Placement Checklist</h4>
+              <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-secondary);display:grid;gap:6px">
+                <li>Place at eye level on the <strong>billing / cash counter</strong> in a clear A4/A5 acrylic standee.</li>
+                <li>Test-scan with any smartphone camera — ensure the page opens immediately with <strong>zero login or OTP</strong>.</li>
+                <li>Verify that your printed Form 20/21 Drug Licence copy and CMO Registration Certificate hang visibly beside it.</li>
+                <li>Works 100% offline — QR code is generated locally in your browser (no third-party tracking API).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="standee-preview" aria-label="Counter QR Standee Live Preview">
+            <div class="standee-preview__top">
+              <div class="standee-preview__kicker">UP FSDA · Circular FSDA/OC/2026-27/3208</div>
+              <div class="standee-preview__name" id="standeeClinicName">Awadh Swasthya Clinic &amp; Medical Store</div>
+            </div>
+            <div class="standee-qr-frame">
+              <canvas id="qrCanvas" width="240" height="240" aria-label="Scannable compliance QR code"></canvas>
+            </div>
+            <div class="standee-cta" data-i18n="standeeScanTitle">SCAN TO VERIFY COMPLIANCE</div>
+            <div class="small muted" data-i18n="standeeScanSub">Licences · UPPC Pharmacist · Weekly Stock &amp; PTR/PTC · OPD Fees</div>
+            <div class="standee-url" id="standeeUrlText">https://your-clinic-store.netlify.app</div>
+            <div class="small" style="font-weight:700;color:var(--ok);margin-bottom:10px" data-i18n="standeeNoLogin">NO LOGIN OR APP REQUIRED · नि:शुल्क एवं सार्वजनिक</div>
+            <div class="standee-details" id="standeeDetails"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Rights, Emergency & Grievance Redressal -->
+    <section class="section section--alt" id="grievance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-head__kicker" data-i18n="grievKicker">Patient Rights &amp; Regulatory Contacts</div>
+            <h2 class="section-head__title" data-i18n="grievTitle">Emergency Support, District Authorities &amp; Grievance Redressal</h2>
+            <p class="section-head__desc" data-i18n="grievDesc">
+              Official contacts for clinic assistance, drug quality concerns, overcharging complaints, or regulatory verification across Uttar Pradesh.
+            </p>
+          </div>
+        </div>
+        <div class="grievance-grid" id="grievanceGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h4 data-i18n="footerAboutTitle">Statutory Transparency Notice</h4>
+          <p class="small" style="margin:0;max-width:48ch;color:#bad0cb" data-i18n="footerRights">
+            Built for full public transparency under UP FSDA Circular FSDA/OC/2026-27/3208 &amp; UP Clinical Establishments Rules, 2016.
+          </p>
+          <p class="small" style="margin:10px 0 0;color:#8fb0a9" id="footerAddress"></p>
+        </div>
+        <div>
+          <h4 data-i18n="footerLinksTitle">Quick Navigation</h4>
+          <ul>
+            <li><a href="#stock" data-i18n="navStock">Stock &amp; PTR/PTC</a></li>
+            <li><a href="#doctors" data-i18n="navDoctors">Doctors &amp; Fees</a></li>
+            <li><a href="#licences" data-i18n="navLicences">Licences &amp; Staff</a></li>
+            <li><a href="#safety" data-i18n="navSafety">Cold Chain &amp; Safety</a></li>
+            <li><a href="#qr-standee" data-i18n="navQR">Counter QR</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footerOfficialTitle">Official UP Portals</h4>
+          <ul>
+            <li><a href="https://fsdaup.gov.in" target="_blank" rel="noopener noreferrer">UP FSDA Portal (fsdaup.gov.in)</a></li>
+            <li><a href="https://www.upfsda.org" target="_blank" rel="noopener noreferrer">UP Drug Licensing — SUDHAA (upfsda.org)</a></li>
+            <li><a href="https://statedrugs.gov.in" target="_blank" rel="noopener noreferrer">National ONDLS (statedrugs.gov.in)</a></li>
+            <li><a href="https://uppc.in" target="_blank" rel="noopener noreferrer">UP Pharmacy Council (uppc.in)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span id="footerCopyright">© 2026 Awadh Swasthya Clinic &amp; Medical Store</span>
+        <span>UP FSDA Helpline: <strong style="color:#fff">1800-180-5533</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dedicated Print-Only A4 Billing Counter QR Standee -->
+  <div class="print-standee-only" id="printStandeeSheet" aria-hidden="true"></div>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Walk-in / Appointment Info Modal -->
+  <div class="modal" id="walkinModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="walkinModalTitle" inert>
+    <div class="modal__head">
+      <h3 id="walkinModalTitle">OPD Walk-in &amp; Contact Information</h3>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-overlays aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="walkinModalBody"></div>
+  </div>
+
+  <!-- Owner Compliance Editor Slide-Over Drawer -->
+  <aside class="drawer" id="editorDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerHeading" inert>
+    <div class="drawer__head">
+      <h3 id="drawerHeading" data-i18n="drawerTitle">Owner Compliance Editor</h3>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-overlays aria-label="Close editor">✕</button>
+    </div>
+    <div class="drawer__tabs" role="tablist">
+      <button type="button" class="drawer__tab is-active" data-drawer-tab="clinic" data-i18n="drawerTabClinic">Clinic &amp; Licences</button>
+      <button type="button" class="drawer__tab" data-drawer-tab="staff" data-i18n="drawerTabStaff">Staff &amp; Photos</button>
+      <button type="button" class="drawer__tab" data-drawer-tab="stock" data-i18n="drawerTabStock">Stock &amp; CSV</button>
+      <button type="button" class="drawer__tab" data-drawer-tab="cold" data-i18n="drawerTabCold">Cold Chain</button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot">
+      <div class="flex-row">
+        <button type="button" class="btn btn--danger btn--sm" id="resetDataBtn" data-i18n="drawerResetBtn">Reset Sample Data</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="exportDataJsBtn" data-i18n="drawerExportDataBtn">Export data.js</button>
+      </div>
+      <button type="button" class="btn btn--primary btn--sm" id="saveDrawerBtn" data-i18n="drawerSaveBtn">Save Changes Locally</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (pure static, works directly from file:// or any web host) -->
+  <script src="js/qrcode.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
