@@ -1,0 +1,6 @@
+Brand,GenericSalt,Manufacturer,Category,Schedule,Pack,Batch,Expiry,PTR,PTC,MRP,Qty,Status,ColdChain,GenericAvailable
+Dolo-650,Paracetamol 650 mg Tablet,Micro Labs Ltd,Fever & Pain,OTC,15 Tabs,DL26A14,2028-02,24.10,29.00,33.90,180,in,false,true
+Pan-D,Pantoprazole 40 mg + Domperidone 30 mg SR,Alkem Laboratories,Gastro,Schedule H,15 Caps,PND883,2027-11,132.50,168.00,199.00,94,in,false,true
+Augmentin 625 Duo,Amoxycillin 500 mg + Clavulanic Acid 125 mg,GSK Pharmaceuticals,Antibiotic,Schedule H,10 Tabs,AUG412,2027-09,148.20,182.00,204.00,62,in,false,true
+Lantus SoloStar,Insulin Glargine 100 IU/mL Pen,Sanofi India Ltd,Diabetes,Schedule C/C1,3 mL Pen,LNT26B,2027-07,545.00,625.00,699.00,14,in,true,false
+Azithral 500,Azithromycin 500 mg Tablet,Alembic Pharmaceuticals,Antibiotic,Schedule H1,5 Tabs,AZH902,2028-01,88.40,112.00,131.50,48,in,false,true
